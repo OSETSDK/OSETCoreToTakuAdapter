@@ -27,11 +27,22 @@
 }
 
 #pragma mark - version
-- (nullable NSString *)sdkVersion {
+/// 聚合 SDK 通过类方法读取当前 Core 版本。
++ (nullable NSString *)sdkVersion {
    return [OSETManager version];
 }
 
+/// 返回与当前 Pod 一致的适配器版本。
++ (nullable NSString *)adapterVersion {
+   return @"7.0.3.4";
+}
+
+/// 保留使用实例方法获取版本的接入方式。
+- (nullable NSString *)sdkVersion {
+   return [OSETCustomInitAdapter sdkVersion];
+}
+
 - (nullable NSString *)adapterVersion {
-   return @"6.6.0.0";
+   return [OSETCustomInitAdapter adapterVersion];
 }
 @end

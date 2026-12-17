@@ -42,13 +42,15 @@
     self.feedAdModel.viewController = rootVC;
 }
 #pragma mark - 自渲染
+/// 在绑定容器前将同一展示页传给加载对象和渲染器，供跳转和扭摇判断使用。
 - (void)slefRenderRenderClickableViews:(NSArray<UIView *> *)clickableViews withContainer:(UIView *)container registerArgument:(ATNativeRegisterArgument *)registerArgument {
     
-    UIViewController *rootVC = self.configuration.rootViewController;
+    UIViewController *rootVC = self.configuration.rootViewController ?: registerArgument.viewController;
     if (rootVC == nil) {
         rootVC = [ATGeneralManage getCurrentViewControllerWithWindow:nil];
     }
     self.feedDataAdModel.viewController = rootVC;
+    self.renderer.viewController = rootVC;
     [self.renderer registerContainerView:container withDataObject:self.dataAdObject];
     [self.renderer registerClickableViews:clickableViews];
     [self.renderer registerCloseView:registerArgument.dislikeButton];
